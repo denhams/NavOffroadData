@@ -253,3 +253,32 @@
 	    align-items: flex-start;
 	  }
 	}
+
+/* Keep last so it overrides the light rules above */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #12171a;
+    --text: #e4e0d6;
+    --muted: #a7b0ad;
+    --accent: #8fc75a;
+    --border: #354047;
+    --contour: rgba(214, 196, 150, 0.055);
+    --contour-strong: rgba(214, 196, 150, 0.09);
+  }
+
+  body { color: var(--text); }
+
+  a:link, a:visited, a:hover, a:active { color: var(--accent); }
+
+  .file-list { border-color: var(--border); }
+  .file-row { border-bottom-color: var(--border); }
+  .file-row:nth-child(even) { background: #1a2023; }
+  .file-meta, .copy-btn { color: var(--muted); }
+
+  .dl-btn { color: var(--text); border-color: var(--border); }
+  .dl-btn:hover { background: #2a343a; }
+
+  .copy-btn:hover { color: var(--text); background: #2a343a; }
+  .copy-btn.copied { color: var(--text); }
+}
