@@ -23,88 +23,56 @@
  <meta property="og:image:height" content="630">
 </head>
 <body>
-	  <div class="hero-section">
-		<a href="https://www.navoffroad.com/"><img id="navoffroadIcon" src="navoffroad.png" alt="NavOffroad" style="width:128px;height:128px;border-radius: 5%;"></a>
-		<div class="hero-text">
-		  <strong>NavOffroad GIS Data</strong>
-		</div>
-	  </div>
-	  <p>A collection of GIS data files and sources. Use them with the <a href="https://apps.apple.com/app/navoffroad/id6448929243">NavOffroad iPad&reg; and iPhone&reg;</a> app, <a href="https://app.navoffroad.com">NavOffroad Planner</a> or many other GIS applications.</p>
-	  <p><strong>Important:</strong> By downloading, installing, and using anything from this site, you agree to the terms of the <a href="https://www.navoffroad.com/disclaimer">disclaimer</a>.</p>
-      <p>Table of contents</p>
-      <ul style="list-style-position: outside;">
-		<li>
-		  <a href="#agencies">National Mapping Agencies</a>
-        <li>
-          <a href="#gpxkml">GPX and KML</a>
-         </li>
-        <li>
-          <a href="#uslanduse">US land use</a>
-        </li>
-        <li>
-          <a href="#uswilderness">US wilderness areas</a>
-        </li>
-        <li>
-          <a href="#ushistorical">US historical maps</a>
-        </li>
-        <li>
-          <a href="#usforestservice">US Forest Service</a>
-        </li>
-        <li>
-          <a href="#tms">Tile Map Services</a>
-        </li>
-		<li>
-          <a href="#converter">GIS format converter</a>
-        <li>
-          <a href="#gis">GIS test files</a>
-        </li>
-      </ul>
-<h2 id="agencies">National Mapping Agencies</h2>
-<p>
-<a href="https://en.wikipedia.org/wiki/List_of_national_mapping_agencies">National mapping agencies</a> often provide public map data.
-</p>
-<p>
-For example, the Ordnance Survey in the United Kingdom provides <a href="https://osdatahub.os.uk/data/downloads/open/OpenMapLocal">local map data</a>. You can download an area in GeoTIFF format and <a href="#converter">convert</a> it to PMTiles to import into the <a href="https://apps.apple.com/app/navoffroad/id6448929243">NavOffroad iPad&reg; and iPhone&reg;</a> app.
-</p>
-<p>
-In the USA, you can download <a href="https://topobuilder.nationalmap.gov">US Government topographic maps</a> in GeoPDF format and <a href="#converter">convert</a> them to PMTiles. Similarly, the US Bureau of Land Management has many useful <a href="https://www.blm.gov/maps/georeferenced-PDFs">maps</a> for different states.
-</p>
-<h2 id="gpxkml">GPX and KML</h2>
-<p>
-GPX and KML files are widely available online through mapping websites, hiking and off-road communities, and shared trail databases. Keep in mind that the accuracy and quality of these files can vary, so it's best to review them before use.
-</p>
-<h1 id="uslanduse">US land use</h1>
+<header class="site-header">
+  <a class="brand" href="https://www.navoffroad.com/">
+    <img id="navoffroadIcon" src="navoffroad.png" alt="NavOffroad">
+    <h1>NavOffroad GIS Data</h1>
+  </a>
+  <div class="header-actions">
+    <a class="button" href="https://apps.apple.com/app/navoffroad/id6448929243">
+      <img src="https://www.navoffroad.com/img/appstore.svg" alt="Get the iOS app"> Buy now
+    </a>
+  </div>
+</header>
+<div class="intro">
+<p>A collection of GIS data files and sources. Use them with the <a href="https://apps.apple.com/app/navoffroad/id6448929243">NavOffroad iPad&reg; and iPhone&reg;</a> app, <a href="https://app.navoffroad.com">NavOffroad Planner</a> or many other GIS applications.</p>
+<p class="note"><strong>Important:</strong> By downloading, installing, and using anything from this site, you agree to the terms of the <a href="https://www.navoffroad.com/disclaimer">disclaimer</a>.</p>
+</div>
+<nav class="topnav" aria-label="Sections"><a href="#uslanduse">Land use</a><a href="#uswilderness">Wilderness</a><a href="#tms">Tile maps</a><a href="#gis">Test files</a><a href="#agencies">Mapping agencies</a><a href="#gpxkml">GPX &amp; KML</a><a href="#ushistorical">Historical maps</a><a href="#usforestservice">Forest Service</a><a href="#converter">Converter</a></nav>
+<main>
+<h2>Download data</h2>
+<section class="card wide" id="uslanduse">
+<h3>US land use</h3>
 <p>These data provide color-coded land use for the western states in both GeoJSON and PMTiles format. Note that the PMTiles (Protomaps Tiles) format is preferred over GeoJSON for large datasets because only the data needed for the current map view are loaded.</p>
-<p>Note: When importing PMTiles land use files into the <a href="https://apps.apple.com/app/navoffroad/id6448929243">NavOffroad iPad&reg; and iPhone&reg;</a> app, select the 'Areas' layer. The 'Lines' layer is hidden by default due to the complexity of the feature geometry.</p>
 <details>
 <summary>Show color table</summary>
 <br>
-<table>
-   <tbody><tr><td style="background-color:rgb(115,38,1); border: 1px solid white;">&nbsp;&nbsp;&nbsp;&nbsp;</td><td style="padding-left: 10px;">Department of Defense</td></tr>
-   <tr><td style="background-color:rgb(242,220,146); border: 1px solid white;">&nbsp;&nbsp;&nbsp;&nbsp;</td><td style="padding-left: 10px;">Bureau of Land Management</td></tr>
-   <tr><td style="background-color:rgb(112,161,113); border: 1px solid white;">&nbsp;&nbsp;&nbsp;&nbsp;</td><td style="padding-left: 10px;">National Park Service</td></tr>
-   <tr><td style="background-color:rgb(137,189,43); border: 1px solid white;">&nbsp;&nbsp;&nbsp;&nbsp;</td><td style="padding-left: 10px;">Forest Service</td></tr>
-   <tr><td style="background-color:rgb(99,221,254); border: 1px solid white;">&nbsp;&nbsp;&nbsp;&nbsp;</td><td style="padding-left: 10px;">Army Corps of Engineers</td></tr>
-   <tr><td style="background-color:rgb(173,87,101); border: 1px solid white;">&nbsp;&nbsp;&nbsp;&nbsp;</td><td style="padding-left: 10px;">Fish and Wildlife Service</td></tr>
-   <tr><td style="background-color:rgb(0,92,231); border: 1px solid white;">&nbsp;&nbsp;&nbsp;&nbsp;</td><td style="padding-left: 10px;">Bureau of Reclamation</td></tr>
-   <tr><td style="background-color:rgb(255,66,9); border: 1px solid white;">&nbsp;&nbsp;&nbsp;&nbsp;</td><td style="padding-left: 10px;">National Resource Conservation Service</td></tr>
-   <tr><td style="background-color:rgb(212,228,244); border: 1px solid white;">&nbsp;&nbsp;&nbsp;&nbsp;</td><td style="padding-left: 10px;">Department of Energy</td></tr>
-   <tr><td style="background-color:rgb(198,245,213); border: 1px solid white;">&nbsp;&nbsp;&nbsp;&nbsp;</td><td style="padding-left: 10px;">American Indian Lands</td></tr>
-   <tr><td style="background-color:rgb(230,71,72); border: 1px solid white;">&nbsp;&nbsp;&nbsp;&nbsp;</td><td style="padding-left: 10px;">Non-Governmental Organization</td></tr>
-   <tr><td style="background-color:rgb(171,153,190); border: 1px solid white;">&nbsp;&nbsp;&nbsp;&nbsp;</td><td style="padding-left: 10px;">Other State</td></tr>
-   <tr><td style="background-color:rgb(163,146,223); border: 1px solid white;">&nbsp;&nbsp;&nbsp;&nbsp;</td><td style="padding-left: 10px;">State Fish and Wildlife</td></tr>
-   <tr><td style="background-color:rgb(201,139,171); border: 1px solid white;">&nbsp;&nbsp;&nbsp;&nbsp;</td><td style="padding-left: 10px;">State Department of Land</td></tr>
-   <tr><td style="background-color:rgb(155,170,223); border: 1px solid white;">&nbsp;&nbsp;&nbsp;&nbsp;</td><td style="padding-left: 10px;">State Parks and Recreation</td></tr>
-   <tr><td style="background-color:rgb(184,217,88); border: 1px solid white;">&nbsp;&nbsp;&nbsp;&nbsp;</td><td style="padding-left: 10px;">County, Regional Agency Land</td></tr>
-   <tr><td style="background-color:rgb(187,196,89); border: 1px solid white;">&nbsp;&nbsp;&nbsp;&nbsp;</td><td style="padding-left: 10px;">City Land</td></tr>
-   <tr><td style="background-color:rgb(230,141,70); border: 1px solid white;">&nbsp;&nbsp;&nbsp;&nbsp;</td><td style="padding-left: 10px;">Private</td></tr>
-   <tr><td style="background-color:rgb(227,176,174); border: 1px solid white;">&nbsp;&nbsp;&nbsp;&nbsp;</td><td style="padding-left: 10px;">Joint, Other, Unknown</td></tr>
-</tbody></table>
+<ul class="legend-grid">
+  <li><span class="swatch" style="background-color:rgb(115,38,1);"></span>Department of Defense</li>
+  <li><span class="swatch" style="background-color:rgb(242,220,146);"></span>Bureau of Land Management</li>
+  <li><span class="swatch" style="background-color:rgb(112,161,113);"></span>National Park Service</li>
+  <li><span class="swatch" style="background-color:rgb(137,189,43);"></span>Forest Service</li>
+  <li><span class="swatch" style="background-color:rgb(99,221,254);"></span>Army Corps of Engineers</li>
+  <li><span class="swatch" style="background-color:rgb(173,87,101);"></span>Fish and Wildlife Service</li>
+  <li><span class="swatch" style="background-color:rgb(0,92,231);"></span>Bureau of Reclamation</li>
+  <li><span class="swatch" style="background-color:rgb(255,66,9);"></span>National Resource Conservation Service</li>
+  <li><span class="swatch" style="background-color:rgb(212,228,244);"></span>Department of Energy</li>
+  <li><span class="swatch" style="background-color:rgb(198,245,213);"></span>American Indian Lands</li>
+  <li><span class="swatch" style="background-color:rgb(230,71,72);"></span>Non-Governmental Organization</li>
+  <li><span class="swatch" style="background-color:rgb(171,153,190);"></span>Other State</li>
+  <li><span class="swatch" style="background-color:rgb(163,146,223);"></span>State Fish and Wildlife</li>
+  <li><span class="swatch" style="background-color:rgb(201,139,171);"></span>State Department of Land</li>
+  <li><span class="swatch" style="background-color:rgb(155,170,223);"></span>State Parks and Recreation</li>
+  <li><span class="swatch" style="background-color:rgb(184,217,88);"></span>County, Regional Agency Land</li>
+  <li><span class="swatch" style="background-color:rgb(187,196,89);"></span>City Land</li>
+  <li><span class="swatch" style="background-color:rgb(230,141,70);"></span>Private</li>
+  <li><span class="swatch" style="background-color:rgb(227,176,174);"></span>Joint, Other, Unknown</li>
+</ul>
 </details>
 <p>Attribution: <a href="https://www.usgs.gov/programs/gap-analysis-project/science/pad-us-data-overview">PAD-US, U.S. Geological Survey</a>. Licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.en">CC BY-NC 4.0</a>. This dataset is a compilation derived from public-domain sources. The underlying source data remain public domain. This license applies only to the compilation, formatting, and curation.</p>
 <details>
 <summary>Show states / regions</summary>
-<br>
+<input type="search" class="filter" placeholder="Filter by state…" aria-label="Filter by state">
 <ul class="file-list">
   <li class="file-row">
     <span class="file-name">Arizona</span>
@@ -226,24 +194,26 @@ GPX and KML files are widely available online through mapping websites, hiking a
     </div>
   </li>
 </ul>
+<p>Note: When importing PMTiles land use files into the <a href="https://apps.apple.com/app/navoffroad/id6448929243">NavOffroad iPad&reg; and iPhone&reg;</a> app, select the 'Areas' layer. The 'Lines' layer is hidden by default due to the complexity of the feature geometry.</p>
 </details>
-<h1 id="uswilderness">US wilderness areas</h1>
+</section>
+<section class="card wide" id="uswilderness">
+<h3>US wilderness areas</h3>
 <p>These data provide wilderness areas in GeoJSON and PMTiles formats for all states. The color indicates the land manager.</p>
 <details>
 <summary>Show color table</summary>
 <br>
-<table>
-   <tbody>
-   <tr><td style="background-color:#ffff00; border: 1px solid white;">&nbsp;&nbsp;&nbsp;&nbsp;</td><td style="padding-left: 10px;">Bureau of Land Management</td></tr>
-   <tr><td style="background-color:#ffaa00; border: 1px solid white;">&nbsp;&nbsp;&nbsp;&nbsp;</td><td style="padding-left: 10px;">Fish and Wildlife Service</td></tr>
-   <tr><td style="background-color:#38a800; border: 1px solid white;">&nbsp;&nbsp;&nbsp;&nbsp;</td><td style="padding-left: 10px;">Forest Service</td></tr>
-   <tr><td style="background-color:#a900e6; border: 1px solid white;">&nbsp;&nbsp;&nbsp;&nbsp;</td><td style="padding-left: 10px;">National Park Service</td></tr>
-</tbody></table>
+<ul class="legend-grid">
+  <li><span class="swatch" style="background-color:#ffff00;"></span>Bureau of Land Management</li>
+  <li><span class="swatch" style="background-color:#ffaa00;"></span>Fish and Wildlife Service</li>
+  <li><span class="swatch" style="background-color:#38a800;"></span>Forest Service</li>
+  <li><span class="swatch" style="background-color:#a900e6;"></span>National Park Service</li>
+</ul>
 </details>
 <p>Attribution: <a href="https://wilderness.net/">Wilderness Connect</a>. Licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.en">CC BY-NC 4.0</a>. This dataset is a compilation derived from public-domain sources. The underlying source data remain public domain. This license applies only to the compilation, formatting, and curation.</p>
 <details>
 <summary>Show states</summary>
-<br>
+<input type="search" class="filter" placeholder="Filter by state…" aria-label="Filter by state">
 <ul class="file-list">
   <li class="file-row">
     <span class="file-name">Alabama</span>
@@ -562,13 +532,10 @@ GPX and KML files are widely available online through mapping websites, hiking a
   </li>
 </ul>
 </details>
-<h1 id="ushistorical">US historical maps</h1>
-<p>You can get historical maps from the <a href="https://livingatlas.arcgis.com/topomapexplorer">Topo Map Explorer</a>. Click the map at your desired location and then select one of the maps displayed in the left sidebar. <i>Right</i> click on the download button and copy the link, e.g.,<br><br>
-	<code style="font-size: 0.85em; white-space: pre-wrap; word-break: break-all;">https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/NV/NV_Ely_321587_1952_125000_geo.tif</code><br><br> Use the link to import the map into the <a href="https://apps.apple.com/app/navoffroad/id6448929243">NavOffroad iPad&reg; and iPhone&reg;</a> app, <a href="https://app.navoffroad.com">NavOffroad Planner</a> or other GIS applications.</p>
-<p>If you download the GeoTIFF (or GeoPDF) file, then use the <a href="#converter">NavOffroadConverter</a> to convert it to a PMTiles file.</p>
-<h1 id="usforestservice">US Forest Service</h1>
-<p>You can download GeoJSON files to import from the categories on the <a href="https://data-usfs.hub.arcgis.com">U.S. Forest Service - Geospatial Data Discovery</a> web page. Use the filters to select your area and the data you need (e.g., name and latitude/longitude). Select the download button and choose the GeoJSON option.</p>
-<h1 id="tms">Tile Map Services</h1>
+</section>
+<div class="cards">
+<section class="card " id="tms">
+<h3>Tile Map Services</h3>
 <p>Attribution: <a href="https://www.usgs.gov/programs/national-geospatial-program/us-topo-maps-america">US Topo, U.S. Geological Survey</a> and
 	<a href="https://www.openstreetmap.org/">OpenStreetMap</a>
 </p>
@@ -576,39 +543,9 @@ GPX and KML files are widely available online through mapping websites, hiking a
 <li class="file-row"><a href="navoffroad/Tile%20Map%20Services/Open%20Street%20Map.json" class="dl-btn" download>Open Street Map.json</a></li>
 <li class="file-row"><a href="navoffroad/Tile%20Map%20Services/US%20Topo.json" class="dl-btn" download>US Topo.json</a></li>
 </ul>
-<h1 id="converter">GIS format converter</h1>
-<p>You can use the <strong>NavOffroadConverter</strong> desktop application to convert GeoPDF and GeoTIFF files to PMTiles. Copy the resulting PMTiles file to your device for offline use in the <a href="https://apps.apple.com/app/navoffroad/id6448929243">NavOffroad iPad and iPhone</a> app.<br><br>
-<img id="navOffroadConverter" src="navOffroadConverter.png" alt="NavOffroadConverter">
-<br><br>Download the app installer for your computer:</p>
-<ul class="file-list converter-list">
-  <li class="file-row">
-    <span class="file-name">Mac</span>
-    <div class="file-actions vertical">
-      <a href="https://github.com/denhams/NavOffroadData/releases/download/v1.0.1/NavOffroadConverter-1.0.1-Installer.dmg" title="Mac Silicon" class="dl-btn" download>Silicon</a>
-	  <a href="https://github.com/denhams/NavOffroadData/releases/download/v1.0.2/NavOffroadConverter-1.0.2-Installer-Intel.dmg" title="Mac Intel" class="dl-btn" download>Intel</a>
-    </div>
-  </li>
-  <li class="file-row">
-    <span class="file-name">Windows</span>
-    <div class="file-actions">
-      <a href="https://github.com/denhams/NavOffroadData/releases/download/v1.0.1/NavOffroadConverter-1.0.1-windows-x64-Setup.exe" title="Windows" class="dl-btn" download>x86_64</a>
-    </div>
-  </li>
-  <li class="file-row">
-    <span class="file-name">Linux</span>
-    <div class="file-actions vertical">
-      <a href="https://github.com/denhams/NavOffroadData/releases/download/v1.0.1/NavOffroadConverter-1.0.1-x86_64.AppImage" title="Linux" class="dl-btn" download>x86_64</a>
-      <a href="https://github.com/denhams/NavOffroadData/releases/download/v1.0.1/NavOffroadConverter-1.0.1-aarch64.AppImage" title="Linux ARM" class="dl-btn" download>ARM64</a>
-    </div>
-  </li>
-</ul>
-<br>
-<p>For assistance, click the link at the bottom of this page.</p>
-<a class="bmc-btn" href="https://www.buymeacoffee.com/stephenden3" target="_blank" rel="noopener">
-  <span style="font-size: 1.2rem;">🌎</span>
-  <span class="bmc-btn-text">Support the app</span>
-</a>
-<h1 id="gis">GIS test files</h1>
+</section>
+<section class="card " id="gis">
+<h3>GIS test files</h3>
 <ul class="file-list link-list">
 <li class="file-row"><a href="testfiles/TestCircle.geojson" class="dl-btn" download>TestCircle.geojson</a></li>
 <li class="file-row"><a href="testfiles/TestCircle.kml" class="dl-btn" download>TestCircle.kml</a></li>
@@ -618,8 +555,91 @@ GPX and KML files are widely available online through mapping websites, hiking a
 <li class="file-row"><a href="testfiles/TestRoute.gpx" class="dl-btn" download>TestRoute.gpx</a></li>
 <li class="file-row"><a href="testfiles/TestTileJson.json" class="dl-btn" download>TestTileJson.json</a></li>
 </ul>
-<br>
+</section>
+</div>
+<h2>Find data elsewhere</h2>
+<div class="cards">
+<section class="card " id="agencies">
+<h3>National Mapping Agencies</h3>
+<p>
+<a href="https://en.wikipedia.org/wiki/List_of_national_mapping_agencies">National mapping agencies</a> often provide public map data.
+</p>
+<p>
+For example, the Ordnance Survey in the United Kingdom provides <a href="https://osdatahub.os.uk/data/downloads/open/OpenMapLocal">local map data</a>. You can download an area in GeoTIFF format and <a href="#converter">convert</a> it to PMTiles to import into the <a href="https://apps.apple.com/app/navoffroad/id6448929243">NavOffroad iPad&reg; and iPhone&reg;</a> app.
+</p>
+<p>
+In the USA, you can download <a href="https://topobuilder.nationalmap.gov">US Government topographic maps</a> in GeoPDF format and <a href="#converter">convert</a> them to PMTiles. Similarly, the US Bureau of Land Management has many useful <a href="https://www.blm.gov/maps/georeferenced-PDFs">maps</a> for different states.
+</p>
+</section>
+<section class="card " id="gpxkml">
+<h3>GPX and KML</h3>
+<p>
+GPX and KML files are widely available online through mapping websites, hiking and off-road communities, and shared trail databases. Keep in mind that the accuracy and quality of these files can vary, so it's best to review them before use.
+</p>
+</section>
+<section class="card " id="ushistorical">
+<h3>US historical maps</h3>
+<p>You can get historical maps from the <a href="https://livingatlas.arcgis.com/topomapexplorer">Topo Map Explorer</a>. Click the map at your desired location and then select one of the maps displayed in the left sidebar. <i>Right</i> click on the download button and copy the link, e.g.,<br><br>
+	<code style="font-size: 0.85em; white-space: pre-wrap; word-break: break-all;">https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/NV/NV_Ely_321587_1952_125000_geo.tif</code><br><br> Use the link to import the map into the <a href="https://apps.apple.com/app/navoffroad/id6448929243">NavOffroad iPad&reg; and iPhone&reg;</a> app, <a href="https://app.navoffroad.com">NavOffroad Planner</a> or other GIS applications.</p>
+<p>If you download the GeoTIFF (or GeoPDF) file, then use the <a href="#converter">NavOffroadConverter</a> to convert it to a PMTiles file.</p>
+</section>
+<section class="card " id="usforestservice">
+<h3>US Forest Service</h3>
+<p>You can download GeoJSON files to import from the categories on the <a href="https://data-usfs.hub.arcgis.com">U.S. Forest Service - Geospatial Data Discovery</a> web page. Use the filters to select your area and the data you need (e.g., name and latitude/longitude). Select the download button and choose the GeoJSON option.</p>
+</section>
+</div>
+<h2>Convert your own maps</h2>
+<section class="card wide" id="converter">
+  <h3>GIS format converter</h3>
+  <p>You can use the <strong>NavOffroadConverter</strong> desktop application to convert GeoPDF and GeoTIFF files to PMTiles. Copy the resulting PMTiles file to your device for offline use in the <a href="https://apps.apple.com/app/navoffroad/id6448929243">NavOffroad iPad and iPhone</a> app.</p>
+  <p class="converter-lead">Download the app installer for your computer:</p>
+  <div class="converter-row">
+    <img id="navOffroadConverter" class="converter-preview" src="navOffroadConverter.png" alt="NavOffroadConverter">
+
+    <ul class="file-list converter-list">
+      <li class="file-row">
+        <span class="file-name">Mac</span>
+        <div class="file-actions vertical">
+          <a href="https://github.com/denhams/NavOffroadData/releases/download/v1.0.1/NavOffroadConverter-1.0.1-Installer.dmg" title="Mac Silicon" class="dl-btn" download>Silicon</a>
+          <a href="https://github.com/denhams/NavOffroadData/releases/download/v1.0.2/NavOffroadConverter-1.0.2-Installer-Intel.dmg" title="Mac Intel" class="dl-btn" download>Intel</a>
+        </div>
+      </li>
+      <li class="file-row">
+        <span class="file-name">Windows</span>
+        <div class="file-actions">
+          <a href="https://github.com/denhams/NavOffroadData/releases/download/v1.0.1/NavOffroadConverter-1.0.1-windows-x64-Setup.exe" title="Windows" class="dl-btn" download>x86_64</a>
+        </div>
+      </li>
+      <li class="file-row">
+        <span class="file-name">Linux</span>
+        <div class="file-actions vertical">
+          <a href="https://github.com/denhams/NavOffroadData/releases/download/v1.0.1/NavOffroadConverter-1.0.1-x86_64.AppImage" title="Linux" class="dl-btn" download>x86_64</a>
+          <a href="https://github.com/denhams/NavOffroadData/releases/download/v1.0.1/NavOffroadConverter-1.0.1-aarch64.AppImage" title="Linux ARM" class="dl-btn" download>ARM64</a>
+        </div>
+      </li>
+    </ul>
+  </div>
+  <p class="converter-help">For assistance, click the NavOffroad link at the bottom of this page.</p>
+</section>
+</main>
+<footer>
+<p>
+<a class="bmc-btn" href="https://www.buymeacoffee.com/stephenden3" target="_blank" rel="noopener">
+  <span style="font-size: 1.2rem;">🌎</span>
+  <span class="bmc-btn-text">Support the app</span>
+</a></p>
 © 2023 - <script>document.write(new Date().getFullYear());</script> <a href="https://www.navoffroad.com/support.html">NavOffroad</a>
+</footer>
+<script>
+document.querySelectorAll('input.filter').forEach(function (box) {
+  box.addEventListener('input', function () {
+    var q = box.value.trim().toLowerCase();
+    box.closest('details').querySelectorAll('.file-row').forEach(function (row) {
+      row.hidden = !row.querySelector('.file-name').textContent.toLowerCase().includes(q);
+    });
+  });
+});
+</script>
 <script>
 var ICON_COPY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
 var ICON_CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
