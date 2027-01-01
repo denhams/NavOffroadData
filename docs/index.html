@@ -71,7 +71,20 @@
 </details>
 <p>Attribution: <a href="https://www.usgs.gov/programs/gap-analysis-project/science/pad-us-data-overview">PAD-US, U.S. Geological Survey</a>. Licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.en">CC BY-NC 4.0</a>. This dataset is a compilation derived from public-domain sources. The underlying source data remain public domain. This license applies only to the compilation, formatting, and curation.</p>
 <details>
-<summary>Show states / regions</summary>
+<summary>
+  Show states / regions
+  <span class="info-tooltip">
+    <button type="button"
+            class="info-button"
+            aria-label="Information about previewing maps"
+            aria-expanded="false">
+      ⓘ
+    </button>
+    <span class="info-message" role="tooltip">
+      Tap a state or region name to preview it in NavOffroad Planner.
+    </span>
+  </span>
+</summary>
 <input type="search" class="filter" placeholder="Filter by state…" aria-label="Filter by state">
 <ul class="file-list">
   <li class="file-row">
@@ -212,7 +225,19 @@
 </details>
 <p>Attribution: <a href="https://wilderness.net/">Wilderness Connect</a>. Licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.en">CC BY-NC 4.0</a>. This dataset is a compilation derived from public-domain sources. The underlying source data remain public domain. This license applies only to the compilation, formatting, and curation.</p>
 <details>
-<summary>Show states</summary>
+<summary>Show states
+  <span class="info-tooltip">
+    <button type="button"
+            class="info-button"
+            aria-label="Information about previewing maps"
+            aria-expanded="false">
+      ⓘ
+    </button>
+    <span class="info-message" role="tooltip">
+      Tap a state name to preview it in NavOffroad Planner.
+    </span>
+  </span>
+</summary>
 <input type="search" class="filter" placeholder="Filter by state…" aria-label="Filter by state">
 <ul class="file-list">
   <li class="file-row">
@@ -644,6 +669,24 @@ document.querySelectorAll('input.filter').forEach(function (box) {
 var ICON_COPY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
 var ICON_CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
 
+document.querySelectorAll('.info-tooltip').forEach(tooltip => {
+  const button = tooltip.querySelector('.info-button');
+
+  button.addEventListener('click', event => {
+    event.stopPropagation();
+
+    const isOpen = tooltip.classList.toggle('open');
+    button.setAttribute('aria-expanded', isOpen);
+  });
+
+  document.addEventListener('click', event => {
+    if (!tooltip.contains(event.target)) {
+      tooltip.classList.remove('open');
+      button.setAttribute('aria-expanded', 'false');
+    }
+  });
+});
+
 document.querySelectorAll('a.dl-btn').forEach(function (a) {
   var wrap = document.createElement('span');
   wrap.className = 'dl-group';
@@ -686,6 +729,64 @@ function fallback(text, done) {
   try { document.execCommand('copy'); done(); } catch (e) {}
   document.body.removeChild(ta);
 }
+
+function addPlannerPreviewLinks(sectionId, layerType) {
+  const section = document.querySelector(sectionId);
+  if (!section) return;
+
+  section.querySelectorAll('.file-row').forEach(row => {
+    const pmtiles = row.querySelector('a[href$=".pmtiles"]');
+    const name = row.querySelector('.file-name');
+
+    if (!pmtiles || !name) return;
+
+    const state = name.textContent.trim();
+
+    const plannerUrl = new URL('http://app.navoffroad.com/');
+    plannerUrl.searchParams.set('layer', new URL(pmtiles.href).href);
+    plannerUrl.searchParams.set('layerName', `${state} ${layerType}`);
+
+    const link = document.createElement('a');
+    link.href = plannerUrl.href;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.title = 'Preview in NavOffroad Planner';
+    link.textContent = state;
+
+    name.replaceWith(link);
+    link.className = 'file-name planner-link';
+  });
+}
+
+addPlannerPreviewLinks('#uslanduse', 'Land Use');
+addPlannerPreviewLinks('#uswilderness', 'Wilderness');
+
+function updateFileListBorders() {
+  document.querySelectorAll('details .file-list').forEach(list => {
+    const rows = [...list.querySelectorAll('.file-row:not([hidden])')];
+    const columns = new Map();
+
+    rows.forEach(row => row.classList.remove('last-in-column'));
+
+    rows.forEach(row => {
+      const rect = row.getBoundingClientRect();
+      const left = Math.round(rect.left);
+      const current = columns.get(left);
+
+      if (!current || rect.top > current.top) {
+        columns.set(left, { row, top: rect.top });
+      }
+    });
+
+    columns.forEach(({ row }) => {
+      row.classList.add('last-in-column');
+    });
+  });
+}
+
+window.addEventListener('load', updateFileListBorders);
+window.addEventListener('resize', updateFileListBorders);
+
 </script>
 </body>
 </html>
